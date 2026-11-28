@@ -7,6 +7,7 @@
 | [gits](https://github.com/cet-t/gits) | いろんな切り替えが楽になるやつ |
 | [splitmix](https://github.com/cet-t/splitmix) | 乱数のシード値作るやつ |
 | [clipboard-editor](https://github.com/cet-t/clipboard-editor) | クリップボード編集するやつ |
+| [ika-oyatsu-wasm](https://github.com/cet-t/ika-oyatsu-wasm) | splat-site を無料で動かすために Wasm に移植したやつ |
 
 # Archive
 
