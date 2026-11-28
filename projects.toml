@@ -18,6 +18,10 @@ description = "乱数のシード値作るやつ"
 repo = "clipboard-editor"
 description = "クリップボード編集するやつ"
 
+[[projects]]
+repo = "ika-oyatsu-wasm"
+description = "splat-site を無料で動かすために Wasm に移植したやつ"
+
 [[archive]]
 name = "splat-site"
 repo = "ika-oyatsu"
