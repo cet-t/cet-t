@@ -62,7 +62,9 @@ def validate(config: dict) -> dict[str, list[dict[str, str]]]:
                 raise ConfigError(f"{where}: invalid repository name: {repo_name!r}")
             folded = repo_name.lower()  # GitHub repository names are case-insensitive
             if folded in seen:
-                raise ConfigError(f"{where}: duplicate repository {repo_name!r} (also in {seen[folded]})")
+                raise ConfigError(
+                    f"{where}: duplicate repository {repo_name!r} (also in {seen[folded]})"
+                )
             seen[folded] = where
 
             repo = {"repo": repo_name}
@@ -107,7 +109,11 @@ def render_table(repos: list[dict[str, str]]) -> str:
 
 def render(data: dict[str, list[dict[str, str]]]) -> str:
     sections = [f"# {title}\n\n{render_table(data[key])}" for key, title in CATEGORIES]
-    return "\n\n".join(sections) + "\n"
+    return (
+        "\n\n".join(sections)
+        + "\n"
+        + "[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)"
+    )
 
 
 def write_if_changed(path: Path, content: str) -> bool:
