@@ -29,6 +29,8 @@ repo = "clipboard-editor"
 [[archive]]
 repo = "urng"
 description = "Random number generation library"
+
+[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)
 """
 
 
@@ -48,30 +50,44 @@ class RenderTest(unittest.TestCase):
             "| Repository | Description |\n"
             "| --- | --- |\n"
             "| [urng](https://github.com/cet-t/urng) | Random number generation library |\n"
+            "\n"
+            "[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)",
         )
         self.assertEqual(build(SAMPLE), expected)
 
     def test_order_preserved(self):
-        out = build('[[projects]]\nrepo = "zeta"\n[[projects]]\nrepo = "alpha"\n[[projects]]\nrepo = "mid"\n')
+        out = build(
+            '[[projects]]\nrepo = "zeta"\n[[projects]]\nrepo = "alpha"\n[[projects]]\nrepo = "mid"\n'
+        )
         self.assertLess(out.index("[zeta]"), out.index("[alpha]"))
         self.assertLess(out.index("[alpha]"), out.index("[mid]"))
 
     def test_description_column_added(self):
         out = build('[[projects]]\nrepo = "a"\ndescription = "x"\n')
-        self.assertIn("| Repository | Description |\n| --- | --- |\n| [a](https://github.com/cet-t/a) | x |", out)
+        self.assertIn(
+            "| Repository | Description |\n| --- | --- |\n| [a](https://github.com/cet-t/a) | x |",
+            out,
+        )
 
     def test_description_column_omitted(self):
         out = build('[[archive]]\nrepo = "urng"\n')
-        self.assertIn("# Archive\n\n| Repository |\n| --- |\n| [urng](https://github.com/cet-t/urng) |\n", out)
+        self.assertIn(
+            "# Archive\n\n| Repository |\n| --- |\n| [urng](https://github.com/cet-t/urng) |\n",
+            out,
+        )
         self.assertNotIn("Description", out)
 
     def test_partial_descriptions(self):
-        out = build('[[projects]]\nrepo = "a"\n[[projects]]\nrepo = "b"\ndescription = "B"\n')
+        out = build(
+            '[[projects]]\nrepo = "a"\n[[projects]]\nrepo = "b"\ndescription = "B"\n'
+        )
         self.assertIn("| [a](https://github.com/cet-t/a) | |\n", out)
         self.assertIn("| [b](https://github.com/cet-t/b) | B |\n", out)
 
     def test_independent_columns_per_category(self):
-        out = build('[[projects]]\nrepo = "a"\ndescription = "A"\n[[archive]]\nrepo = "b"\n')
+        out = build(
+            '[[projects]]\nrepo = "a"\ndescription = "A"\n[[archive]]\nrepo = "b"\n'
+        )
         projects, archive = out.split("# Archive")
         self.assertIn("| Repository | Description |", projects)
         self.assertIn("| Repository |\n", archive)
@@ -83,19 +99,27 @@ class RenderTest(unittest.TestCase):
             "# Projects\n\n| Repository |\n| --- |\n\n# Archive\n\n| Repository |\n| --- |\n",
         )
         out = build('[[archive]]\nrepo = "a"\n')
-        self.assertTrue(out.startswith("# Projects\n\n| Repository |\n| --- |\n\n# Archive"))
+        self.assertTrue(
+            out.startswith("# Projects\n\n| Repository |\n| --- |\n\n# Archive")
+        )
 
     def test_special_characters_escaped(self):
         out = build('[[projects]]\nrepo = "a"\ndescription = "x | y \\\\ z\\nnext"\n')
-        self.assertIn("| [a](https://github.com/cet-t/a) | x \\| y \\\\ z next |\n", out)
+        self.assertIn(
+            "| [a](https://github.com/cet-t/a) | x \\| y \\\\ z next |\n", out
+        )
 
     def test_blank_description_treated_as_missing(self):
         out = build('[[projects]]\nrepo = "a"\ndescription = "  "\n')
         self.assertNotIn("Description", out)
 
     def test_name_used_as_label(self):
-        out = build('[[projects]]\nname = "moelle / trng / urng_core"\nrepo = "moelle"\n')
-        self.assertIn("| [moelle / trng / urng_core](https://github.com/cet-t/moelle) |\n", out)
+        out = build(
+            '[[projects]]\nname = "moelle / trng / urng_core"\nrepo = "moelle"\n'
+        )
+        self.assertIn(
+            "| [moelle / trng / urng_core](https://github.com/cet-t/moelle) |\n", out
+        )
 
     def test_repo_used_as_label_without_name(self):
         for extra in ["", 'name = "  "\n']:
@@ -108,7 +132,9 @@ class RenderTest(unittest.TestCase):
         self.assertIn("| [x \\[y\\] \\| z](https://github.com/cet-t/a) |\n", out)
 
     def test_duplicate_names_allowed(self):
-        out = build('[[projects]]\nrepo = "a"\nname = "same"\n[[projects]]\nrepo = "b"\nname = "same"\n')
+        out = build(
+            '[[projects]]\nrepo = "a"\nname = "same"\n[[projects]]\nrepo = "b"\nname = "same"\n'
+        )
         self.assertEqual(out.count("[same]"), 2)
 
     def test_deterministic(self):
@@ -124,7 +150,9 @@ class ValidateTest(unittest.TestCase):
     def test_invalid_repo_names(self):
         for name in ["", "a b", "foo/bar", "..", ".", "a" * 101, "日本語", "../x"]:
             with self.subTest(name=name):
-                self.assertInvalid(f'[[projects]]\nrepo = "{name}"\n', "invalid repository name")
+                self.assertInvalid(
+                    f'[[projects]]\nrepo = "{name}"\n', "invalid repository name"
+                )
 
     def test_valid_repo_names(self):
         for name in ["a", "A-b_c.d", "cet-t", ".github", "a" * 100]:
@@ -137,8 +165,13 @@ class ValidateTest(unittest.TestCase):
 
     def test_non_string_fields(self):
         self.assertInvalid("[[projects]]\nrepo = 1\n", "'repo' is required")
-        self.assertInvalid('[[projects]]\nrepo = "a"\ndescription = 1\n', "'description' must be a string")
-        self.assertInvalid('[[projects]]\nrepo = "a"\nname = 1\n', "'name' must be a string")
+        self.assertInvalid(
+            '[[projects]]\nrepo = "a"\ndescription = 1\n',
+            "'description' must be a string",
+        )
+        self.assertInvalid(
+            '[[projects]]\nrepo = "a"\nname = 1\n', "'name' must be a string"
+        )
 
     def test_unknown_keys(self):
         self.assertInvalid('[[project]]\nrepo = "a"\n', "unknown top-level key")
@@ -148,10 +181,14 @@ class ValidateTest(unittest.TestCase):
         self.assertInvalid('projects = "a"\n', "array of tables")
 
     def test_duplicate_within_category(self):
-        self.assertInvalid('[[projects]]\nrepo = "a"\n[[projects]]\nrepo = "a"\n', "duplicate")
+        self.assertInvalid(
+            '[[projects]]\nrepo = "a"\n[[projects]]\nrepo = "a"\n', "duplicate"
+        )
 
     def test_duplicate_across_categories(self):
-        self.assertInvalid('[[projects]]\nrepo = "Foo"\n[[archive]]\nrepo = "foo"\n', "duplicate")
+        self.assertInvalid(
+            '[[projects]]\nrepo = "Foo"\n[[archive]]\nrepo = "foo"\n', "duplicate"
+        )
 
 
 class MainTest(unittest.TestCase):
@@ -165,7 +202,9 @@ class MainTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_main(self) -> int:
-        return generate.main(["--config", str(self.config), "--output", str(self.output)])
+        return generate.main(
+            ["--config", str(self.config), "--output", str(self.output)]
+        )
 
     def test_writes_and_skips_unchanged(self):
         self.config.write_text(SAMPLE, encoding="utf-8")

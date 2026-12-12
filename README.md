@@ -15,3 +15,5 @@
 | ------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | [splat-site](https://github.com/cet-t/ika-oyatsu) | ボット無しでいけんちゃう⁉️と思って作ったらいけて舞い上がってドメインとってもたやつ |
 | [urng](https://github.com/cet-t/urng_lab)         | 乱数生成システムをちゃんと作ろうとしたやつ                                         |
+
+[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)](https://github-stats-extended.vercel.app/api/top-langs?username=cet-t&layout=compact&hide_title=true&langs_count=8&disable_animations=true&theme=onedark)
